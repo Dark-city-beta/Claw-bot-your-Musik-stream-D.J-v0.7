@@ -1,0 +1,117 @@
+{
+    "name": "radio_player",
+    "description": "Управление интернет-радио и музыкой. Умеет искать радиостанции по жанру или названию, листать станции, сохранять их в избранное и управлять громкостью и вопроизведением.",
+    "executable": "python3 main.py",
+    "schema": [
+        {
+            "name": "play",
+            "description": "Включить интернет-радио по запросу.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "Жанр, тег или название радиостанции (например: 'jazz', 'rock', 'наше радио')."
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Тип поиска: 'tag' (жанр) или 'name' (название станции). По умолчанию 'tag'.",
+                        "enum": [
+                            "tag",
+                            "name"
+                        ]
+                    }
+                },
+                "required": [
+                    "query"
+                ]
+            }
+        },
+        {
+            "name": "next",
+            "description": "Включить следующую радиостанцию из текущего плейлиста или результатов поиска (сменить станцию).",
+            "parameters": {
+                "type": "object",
+                "properties": {}
+            }
+        },
+        {
+            "name": "stop",
+            "description": "Полностью выключить воспроизведение музыки.",
+            "parameters": {
+                "type": "object",
+                "properties": {}
+            }
+        },
+        {
+            "name": "pause",
+            "description": "Поставить музыку на паузу.",
+            "parameters": {
+                "type": "object",
+                "properties": {}
+            }
+        },
+        {
+            "name": "resume",
+            "description": "Снять музыку с паузы (продолжить играть).",
+            "parameters": {
+                "type": "object",
+                "properties": {}
+            }
+        },
+        {
+            "name": "volume",
+            "description": "Изменить громкость.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "action": {
+                        "type": "string",
+                        "description": "Действие с громкостью. 'up' - сделать громче, 'down' - сделать тише, 'set' - установить точное значение.",
+                        "enum": [
+                            "up",
+                            "down",
+                            "set"
+                        ]
+                    },
+                    "value": {
+                        "type": "number",
+                        "description": "Значение для действия 'set' в процентах (например, 10, 50, 95)."
+                    }
+                },
+                "required": [
+                    "action"
+                ]
+            }
+        },
+        {
+            "name": "favorite_add",
+            "description": "Добавить текущую играющую станцию в список любимых.",
+            "parameters": {
+                "type": "object",
+                "properties": {}
+            }
+        },
+        {
+            "name": "favorite_remove",
+            "description": "Удалить текущую играющую станцию из списка любимых.",
+            "parameters": {
+                "type": "object",
+                "properties": {}
+            }
+        },
+        {
+            "name": "play_favorites",
+            "description": "Включить любимые (избранные) радиостанции или конкретную станцию из избранного.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Опциональное точное название станции из избранного (например 'Рога Сатаны 666'). Если не указано, будет запущен весь список любимых радиостанций."
+                    }
+                }
+            }
+        }
+    ]
+}
